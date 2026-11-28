@@ -12,9 +12,13 @@ const validateBody = require("./middleware/validateBody.middleware");
 // Import the authLimiter middleware
 const authLimiter = require("./middleware/authLimiter.middleware");
 
+// Import the apiLimiter middleware
+const apiLimiter = require("./middleware/apiLimiter.middleware");
+
 const app = express();
 
 app.use(authLimiter);
+app.use(apiLimiter);
 
 const FRONTEND_URL = (process.env.FRONTEND_URL || '').replace(/\/$/, '');
 const rawOrigins = [
@@ -58,9 +62,9 @@ const userRoute = require('./routes/user.route.js');
 const transactionRoute = require('./routes/transaction.route.js');
 const analyticsRoute = require('./routes/analytics.route.js');
 app.use('/api/auth', authLimiter, authRoute);
-app.use('/api/user', userRoute);
-app.use('/api/v1/transactions', transactionRoute);
-app.use('/api/v1/analytics', analyticsRoute);
+app.use('/api/user', apiLimiter, userRoute);
+app.use('/api/v1/transactions', apiLimiter, transactionRoute);
+app.use('/api/v1/analytics', apiLimiter, analyticsRoute);
 
 
 // Handle requests to routes that do not exist
