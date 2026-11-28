@@ -9,8 +9,12 @@ const errorMiddleware = require("./middleware/error.middleware");
 // Import the validateBody middleware
 const validateBody = require("./middleware/validateBody.middleware");
 
+// Import the authLimiter middleware
+const authLimiter = require("./middleware/authLimiter.middleware");
+
 const app = express();
 
+app.use(authLimiter);
 
 const FRONTEND_URL = (process.env.FRONTEND_URL || '').replace(/\/$/, '');
 const rawOrigins = [
@@ -53,7 +57,7 @@ const authRoute = require('./routes/auth.route.js');
 const userRoute = require('./routes/user.route.js');
 const transactionRoute = require('./routes/transaction.route.js');
 const analyticsRoute = require('./routes/analytics.route.js');
-app.use('/api/auth', authRoute);
+app.use('/api/auth', authLimiter, authRoute);
 app.use('/api/user', userRoute);
 app.use('/api/v1/transactions', transactionRoute);
 app.use('/api/v1/analytics', analyticsRoute);
